@@ -10,6 +10,7 @@ import * as d3 from 'd3';
 import { createWebMercatorProjection } from '../../utils/map';
 import { aggregateToH3Hexbins, getHexbinColor, boundaryToLngLat, H3Hexbin, H3AggregationType, H3ColorRamp, H3ColorOptions, ScalingMethod, applyScaling } from '../../utils/h3Aggregation';
 import { toOlLayerOptions } from "../olLayerOptions";
+import { DomIds } from "../../constants/strings";
 
 export class CircleCanvasLayer extends Layer {
   public options: CircleLayerOptions;
@@ -29,7 +30,7 @@ export class CircleCanvasLayer extends Layer {
     if (!this.isActive) return;
     const width = frameState.size[0];
     const height = frameState.size[1];
-  const { canvas, ctx, dpr } = getCanvasAndCtx(this.options.svgContainer, width, height, 'circles-canvas');
+  const { canvas, ctx, dpr } = getCanvasAndCtx(this.options.svgContainer, width, height, DomIds.CirclesCanvas);
   // Ensure circles render above choropleth
   canvas.style.zIndex = '20';
   // Clear in device pixels and scale to CSS pixels for drawing
@@ -104,8 +105,8 @@ export class CircleCanvasLayer extends Layer {
     };
 
   // Remove any previous hit overlay and recreate
-  this.options.svg.select('#circles-hitlayer').remove();
-  const hitLayer = this.options.svg.append('g').attr('id', 'circles-hitlayer');
+  this.options.svg.select(`#${DomIds.CirclesHitLayer}`).remove();
+  const hitLayer = this.options.svg.append('g').attr('id', DomIds.CirclesHitLayer);
   hitLayer.style('pointer-events', 'all');
   const d3Projection = createWebMercatorProjection(frameState, width, height);
 
@@ -465,10 +466,10 @@ export class CircleCanvasLayer extends Layer {
 
   // Clean up DOM canvas element when layer is removed
   dispose() {
-    const el = this.options.svgContainer.querySelector('#circles-canvas');
+    const el = this.options.svgContainer.querySelector(`#${DomIds.CirclesCanvas}`);
     if (el && el.parentElement) el.parentElement.removeChild(el);
   // Remove hit overlay group
-  try { this.options.svg.select('#circles-hitlayer').remove(); } catch {}
+  try { this.options.svg.select(`#${DomIds.CirclesHitLayer}`).remove(); } catch {}
   }
 
   // Provide spatial extent in map projection so orchestrators can fit the view
@@ -547,8 +548,8 @@ export class CircleCanvasLayer extends Layer {
     };
 
     // Remove previous hit overlay
-    this.options.svg.select('#circles-hitlayer').remove();
-    const hitLayer = this.options.svg.append('g').attr('id', 'circles-hitlayer');
+    this.options.svg.select(`#${DomIds.CirclesHitLayer}`).remove();
+    const hitLayer = this.options.svg.append('g').attr('id', DomIds.CirclesHitLayer);
     hitLayer.style('pointer-events', 'all');
 
     // Render each hexbin as a polygon

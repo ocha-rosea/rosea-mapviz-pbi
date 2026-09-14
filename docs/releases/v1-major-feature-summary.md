@@ -1,6 +1,6 @@
 # v1.0.0 Major Release Feature Summary
 
-This document summarizes the core capabilities delivered for the first major release of Rosea MapViz.
+This document summarizes the core capabilities delivered for the first major release of Humanitarian MapViz.
 
 ## Core map capabilities
 

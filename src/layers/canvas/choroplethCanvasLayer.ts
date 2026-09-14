@@ -10,6 +10,7 @@ import { getFeatureColor } from '../../utils/color';
 import type { Extent } from 'ol/extent.js';
 import { transformExtent } from 'ol/proj.js';
 import { toOlLayerOptions } from "../olLayerOptions";
+import { DomIds } from "../../constants/strings";
 
 const NO_DATA_COLOR = "rgba(0,0,0,0)";
 const isNoDataValue = (value: any): boolean => {
@@ -65,7 +66,7 @@ export class ChoroplethCanvasLayer extends Layer {
     // Place choropleth canvas inside the map viewport so circle layers can render above it
     const map: any = (this as any).getMap?.();
     const container: HTMLElement = map?.getViewport?.() || this.options.svgContainer;
-    const { canvas, ctx, dpr } = getCanvasAndCtx(container, width, height, 'choropleth-canvas');
+    const { canvas, ctx, dpr } = getCanvasAndCtx(container, width, height, DomIds.ChoroplethCanvas);
 
   // Keep polygons below circles; tests expect zIndex '10' on this canvas
   canvas.style.zIndex = '10';
@@ -79,8 +80,8 @@ export class ChoroplethCanvasLayer extends Layer {
     const nestedStyle: NestedGeometryStyle = this.options.nestedGeometryStyle || DEFAULT_NESTED_STYLE;
 
     // Remove previous hit layer and create a new one
-    this.options.svg.select('#choropleth-hitlayer').remove();
-    const hitLayer = this.options.svg.append('g').attr('id', 'choropleth-hitlayer');
+    this.options.svg.select(`#${DomIds.ChoroplethHitLayer}`).remove();
+    const hitLayer = this.options.svg.append('g').attr('id', DomIds.ChoroplethHitLayer);
     hitLayer.style('pointer-events', 'all');
     const d3Projection = createWebMercatorProjection(frameState, width, height);
     const d3Path = d3.geoPath().projection(d3Projection as any);
@@ -141,14 +142,14 @@ export class ChoroplethCanvasLayer extends Layer {
     try {
       const map: any = (this as any).getMap?.();
       const container: HTMLElement | undefined = map?.getViewport?.();
-      const el1 = container?.querySelector('#choropleth-canvas');
+      const el1 = container?.querySelector(`#${DomIds.ChoroplethCanvas}`);
       if (el1 && el1.parentElement) el1.parentElement.removeChild(el1);
     } catch { }
     try {
-      const el2 = this.options.svgContainer.querySelector('#choropleth-canvas');
+      const el2 = this.options.svgContainer.querySelector(`#${DomIds.ChoroplethCanvas}`);
       if (el2 && el2.parentElement) el2.parentElement.removeChild(el2);
     } catch { }
-    try { this.options.svg.select('#choropleth-hitlayer').remove(); } catch { }
+    try { this.options.svg.select(`#${DomIds.ChoroplethHitLayer}`).remove(); } catch { }
   }
 
   // Provide spatial extent in map projection (EPSG:3857)

@@ -1,8 +1,8 @@
 import { describe, it, expect } from '@jest/globals';
-import { RoseaMapVizFormattingSettingsModel } from '../../../src/settings';
+import { HumanitarianMapVizFormattingSettingsModel } from '../../../src/settings';
 import { OptionsService } from '../../../src/services/OptionsService';
 
-function makeModel() { return new RoseaMapVizFormattingSettingsModel(); }
+function makeModel() { return new HumanitarianMapVizFormattingSettingsModel(); }
 
 describe('OptionsService edge cases', () => {
   it('passes through classes value from settings', () => {

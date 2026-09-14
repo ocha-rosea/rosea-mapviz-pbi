@@ -372,7 +372,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
         if (choroplethOptions.boundaryDataSource === "geoboundaries") {
             const validation = GeoBoundariesService.validateOptions(choroplethOptions);
             if (!validation.isValid) {
-                this.host.displayWarningIcon("GeoBoundaries Configuration Error", `roseaMapVizWarning: ${validation.message}`);
+                this.host.displayWarningIcon("GeoBoundaries Configuration Error", `humanitarianMapVizWarning: ${validation.message}`);
                 return;
             }
             try {
@@ -403,7 +403,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
                         // Safe fallback to the legacy API metadata approach if manifest resolution fails
                         const metadata = await GeoBoundariesService.fetchMetadata(choroplethOptions);
                         if (!metadata || !metadata.data) {
-                            this.host.displayWarningIcon("GeoBoundaries API Error", "roseaMapVizWarning: Failed to resolve boundary URL from manifest or fetch metadata from API. Please check your settings.");
+                            this.host.displayWarningIcon("GeoBoundaries API Error", "humanitarianMapVizWarning: Failed to resolve boundary URL from manifest or fetch metadata from API. Please check your settings.");
                             return;
                         }
                         serviceUrl = GeoBoundariesService.getDownloadUrl(metadata.data, true);
@@ -413,7 +413,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
                     }
                 }
             } catch (error) {
-                this.host.displayWarningIcon("GeoBoundaries API Error", "roseaMapVizWarning: Error connecting to GeoBoundaries API. Please check your network connection.");
+                this.host.displayWarningIcon("GeoBoundaries API Error", "humanitarianMapVizWarning: Error connecting to GeoBoundaries API. Please check your network connection.");
                 return;
             }
         } else {
@@ -425,7 +425,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
             if (requestHelpers.hasOpenRedirect(serviceUrl)) {
                 this.host.displayWarningIcon(
                     "Unsafe URL detected",
-                    "roseaMapVizWarning: The provided boundary URL contains an open redirect parameter and was blocked."
+                    "humanitarianMapVizWarning: The provided boundary URL contains an open redirect parameter and was blocked."
                 );
                 return;
             }
@@ -454,13 +454,13 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
                     const json = await response.json();
                     if (!(await requestHelpers.isValidJsonResponse(json))) { this.messages.invalidGeoTopoData(); return null; }
                     return { data: json, response };
-            }, { respectCacheHeaders: true });
+            }, { respectCacheHeaders: true, signal: currentSignal });
 
                 if (renderToken !== this.renderVersion || currentSignal.aborted) return;
 
                 if (!data || !choroplethOptions.layerControl) {
                     // Surface a warning so users can see something happened
-                    try { this.host.displayWarningIcon('GeoBoundaries', 'roseaMapVizWarning: No boundary data was returned for the selected dataset.'); } catch {}
+                    try { this.host.displayWarningIcon('GeoBoundaries', 'humanitarianMapVizWarning: No boundary data was returned for the selected dataset.'); } catch {}
                     return;
                 }
 
@@ -507,7 +507,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
             } catch (e: any) {
                 try { this.host.displayWarningIcon(
                     "Invalid Geo/TopoJSON Data",
-                    "roseaMapVizWarning: The boundary data isn't valid GeoJSON (FeatureCollection with features). Please verify the URL, selected object name, and file format."
+                    "humanitarianMapVizWarning: The boundary data isn't valid GeoJSON (FeatureCollection with features). Please verify the URL, selected object name, and file format."
                 ); } catch {}
                 return;
             }
@@ -516,7 +516,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
             // Defensive: if the processed GeoJSON has no features, bail early and
             // avoid adding an empty vector layer which can lead to confusing UI states.
             if (!processedGeoData || !Array.isArray((processedGeoData as any).features) || (processedGeoData as any).features.length === 0) {
-                try { this.host.displayWarningIcon('No boundary features', 'roseaMapVizWarning: The selected boundary dataset produced zero matching features. Please check your Boundary ID field and data.'); } catch {}
+                try { this.host.displayWarningIcon('No boundary features', 'humanitarianMapVizWarning: The selected boundary dataset produced zero matching features. Please check your Boundary ID field and data.'); } catch {}
                 // Remove any previously-added choropleth layer so we don't leave a stale layer
                 if (this.choroplethLayer) {
                     try { (this.choroplethLayer as any).dispose?.(); } catch {}
@@ -615,7 +615,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
         if (!choroplethOptions.mapboxTilesetId?.trim()) {
             this.host.displayWarningIcon(
                 "Missing Mapbox Tileset ID",
-                "roseaMapVizWarning: Please enter a Mapbox Tileset ID. Format: username.tileset-name"
+                "humanitarianMapVizWarning: Please enter a Mapbox Tileset ID. Format: username.tileset-name"
             );
             return;
         }
@@ -623,7 +623,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
         if (!choroplethOptions.mapboxTilesetSourceLayer?.trim()) {
             this.host.displayWarningIcon(
                 "Missing Source Layer",
-                "roseaMapVizWarning: Please enter the source layer name from your tileset (found in TileJSON)."
+                "humanitarianMapVizWarning: Please enter the source layer name from your tileset (found in TileJSON)."
             );
             return;
         }
@@ -631,7 +631,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
         if (!choroplethOptions.mapboxAccessToken?.trim()) {
             this.host.displayWarningIcon(
                 "Missing Mapbox Access Token",
-                "roseaMapVizWarning: A Mapbox public access token (pk.*) is required. Add it via the data role or basemap settings."
+                "humanitarianMapVizWarning: A Mapbox public access token (pk.*) is required. Add it via the data role or basemap settings."
             );
             return;
         }
@@ -641,7 +641,7 @@ export class ChoroplethOrchestrator extends BaseOrchestrator {
         if (token.startsWith('sk.')) {
             this.host.displayWarningIcon(
                 "Invalid Token Type",
-                "roseaMapVizWarning: Secret tokens (sk.*) cannot be used in browser. Use a public token (pk.*) - public tilesets work with public tokens."
+                "humanitarianMapVizWarning: Secret tokens (sk.*) cannot be used in browser. Use a public token (pk.*) - public tilesets work with public tokens."
             );
             return;
         }

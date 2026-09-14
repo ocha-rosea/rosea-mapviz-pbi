@@ -4,7 +4,7 @@ These instructions are mandatory for any AI agent contributing to this repositor
 
 ## Project purpose (do not drift)
 
-This project builds and maintains **Rosea MapViz**, a Power BI custom visual focused primarily on humanitarian maps including these map types:
+This project builds and maintains **Humanitarian MapViz**, a Power BI custom visual focused primarily on humanitarian maps including these map types:
 
 - Choropleth mapping
 - Scaled circles

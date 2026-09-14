@@ -34,19 +34,19 @@ export class StateManager {
     /**
      * Initializes debug settings based on localStorage or URL query parameters.
      * Enables cache debugging when:
-     * - localStorage has 'roseamapviz:debugCache' set to '1'
+     * - localStorage has 'humanitarianmapviz:debugCache' set to '1'
      * - URL contains '?debugCache=1' query parameter
      */
     private initializeDebugSettings(): void {
         try {
-            const already = (globalThis as any).__ROSEA_MAPVIZ_DEBUG_CACHE__ === true;
+            const already = (globalThis as any).__HUMANITARIAN_MAPVIZ_DEBUG_CACHE__ === true;
             const byLocalStorage = typeof localStorage !== 'undefined' && 
-                localStorage.getItem('roseamapviz:debugCache') === '1';
+                localStorage.getItem('humanitarianmapviz:debugCache') === '1';
             const byQuery = typeof location !== 'undefined' && 
                 /(^|[?&])debugCache=1(&|$)/.test(location.search || '');
             
             if (!already && (byLocalStorage || byQuery)) {
-                (globalThis as any).__ROSEA_MAPVIZ_DEBUG_CACHE__ = true;
+                (globalThis as any).__HUMANITARIAN_MAPVIZ_DEBUG_CACHE__ = true;
             }
         } catch { 
             /* ignore - may fail in restricted environments */ 

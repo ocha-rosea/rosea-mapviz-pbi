@@ -1,15 +1,15 @@
 <!-- markdownlint-disable-next-line MD033 -->
-# Rosea MapViz Power BI Visual <img src="assets/icon.svg" alt="Rosea MapViz Visual Icon" width="64" align="right" />
+# Humanitarian MapViz Power BI Visual <img src="assets/icon.svg" alt="Humanitarian MapViz Visual Icon" width="64" align="right" />
 
-[![Build and Release](https://github.com/ocha-rosea/rosea-mapviz-pbi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ocha-rosea/rosea-mapviz-pbi/actions/workflows/build.yml) [![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/ayiemba/2e6451b2d946f0f58920cc89b1b5ef8b/raw/coverage.json)](https://gist.github.com/ayiemba/2e6451b2d946f0f58920cc89b1b5ef8b)
+[![Build and Release](https://github.com/ocha-rosea/humanitarian-mapviz-pbi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ocha-rosea/humanitarian-mapviz-pbi/actions/workflows/build.yml) [![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/ayiemba/2e6451b2d946f0f58920cc89b1b5ef8b/raw/coverage.json)](https://gist.github.com/ayiemba/2e6451b2d946f0f58920cc89b1b5ef8b)
 
-Rosea MapViz helps you build interactive Power BI maps using **choropleth regions**, **scaled circles**, **H3 hexbin**, and **hotspot** density layers.
+Humanitarian MapViz helps you build interactive Power BI maps using **choropleth regions**, **scaled circles**, **H3 hexbin**, and **hotspot** density layers.
 
 ## Install (Power BI users)
 
-1. Download the latest `.pbiviz` from [Releases](https://github.com/ocha-rosea/rosea-mapviz-pbi/releases).
+1. Download the latest `.pbiviz` from [Releases](https://github.com/ocha-rosea/humanitarian-mapviz-pbi/releases).
 2. In Power BI Desktop: **Insert → More visuals → Import from file**.
-3. Add Rosea MapViz to your report.
+3. Add Humanitarian MapViz to your report.
 
 ## Quick start
 
@@ -51,7 +51,7 @@ Rosea MapViz helps you build interactive Power BI maps using **choropleth region
 
 ## Support
 
-- Report issues: [GitHub Issues](https://github.com/ocha-rosea/rosea-mapviz-pbi/issues)
+- Report issues: [GitHub Issues](https://github.com/ocha-rosea/humanitarian-mapviz-pbi/issues)
 - Technical specification: [spec/main.md](spec/main.md)
 
 ## License

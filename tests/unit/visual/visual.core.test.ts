@@ -2,8 +2,8 @@
 jest.mock('ol-mapbox-style', () => ({ MapboxVectorLayer: class MockMapboxVectorLayer {} }));
 
 import { describe, it, expect, beforeEach } from '@jest/globals';
-import { RoseaMapViz } from '../../../src/visual';
-import { RoseaMapVizFormattingSettingsModel } from '../../../src/settings';
+import { HumanitarianMapViz } from '../../../src/visual';
+import { HumanitarianMapVizFormattingSettingsModel } from '../../../src/settings';
 import { DomIds } from '../../../src/constants/strings';
 
 function makeHost() {
@@ -23,13 +23,13 @@ function makeHost() {
   } as any;
 }
 
-describe('RoseaMapViz core', () => {
-  let container: HTMLElement; let host: any; let visual: RoseaMapViz;
-  beforeEach(() => { container = document.createElement('div'); container.style.width='400px'; container.style.height='300px'; document.body.appendChild(container); host = makeHost(); visual = new RoseaMapViz({ element: container, host } as any); });
+describe('HumanitarianMapViz core', () => {
+  let container: HTMLElement; let host: any; let visual: HumanitarianMapViz;
+  beforeEach(() => { container = document.createElement('div'); container.style.width='400px'; container.style.height='300px'; document.body.appendChild(container); host = makeHost(); visual = new HumanitarianMapViz({ element: container, host } as any); });
   afterEach(() => { container.remove(); });
 
   it('constructs with initial formatting model', () => {
-    const model = (visual as any).visualFormattingSettingsModel as RoseaMapVizFormattingSettingsModel;
+    const model = (visual as any).visualFormattingSettingsModel as HumanitarianMapVizFormattingSettingsModel;
     expect(model).toBeTruthy();
     const legend = container.querySelector(`#${DomIds.LegendContainer}`);
     expect(legend).toBeTruthy();

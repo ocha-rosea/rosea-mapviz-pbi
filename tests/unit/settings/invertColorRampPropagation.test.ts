@@ -1,12 +1,12 @@
 import { describe, it, expect } from '@jest/globals';
-import { RoseaMapVizFormattingSettingsModel } from '../../../src/settings';
+import { HumanitarianMapVizFormattingSettingsModel } from '../../../src/settings';
 import { OptionsService } from '../../../src/services/OptionsService';
 
 // This test ensures that invertColorRamp flag in settings flows into choropleth options
 
 describe('Settings -> choropleth invertColorRamp propagation', () => {
   it('propagates invertColorRamp true', () => {
-    const model = new RoseaMapVizFormattingSettingsModel();
+    const model = new HumanitarianMapVizFormattingSettingsModel();
     const group: any = model.ChoroplethVisualCardSettings.choroplethClassificationSettingsGroup;
     group.invertColorRamp.value = true;
     const opts = OptionsService.getChoroplethOptions(model);

@@ -1,5 +1,5 @@
 {
-    "Visual_DisplayName": "ROSEA MapViz",
+    "Visual_DisplayName": "Humanitarian MapViz",
     "Visual_Description": "Visual personalizado de Power BI para mapas humanitarios con regiones coropletas y círculos escalados",
 
     "Role_BoundaryID": "ID de límite",
@@ -113,7 +113,7 @@
     "Controls_Orientation_Horizontal": "Horizontal",
     "Controls_Orientation_Vertical": "Vertical",
 
-    "Landing_Title": "ROSEA MapViz",
+    "Landing_Title": "Humanitarian MapViz",
     "Landing_Description": "Visual personalizado de Power BI para mapas humanitarios",
     "Landing_GettingStarted": "Primeros pasos",
     "Landing_ChoroplethMap": "Mapa coroplético:",

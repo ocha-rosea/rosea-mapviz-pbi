@@ -1,4 +1,4 @@
-# ROSEA MapViz - H3/Hotspot Enhancements & Map Controls Update
+# Humanitarian MapViz - H3/Hotspot Enhancements & Map Controls Update
 
 ## Overview
 
@@ -376,7 +376,7 @@ createGradientLegend(
 
 ---
 
-# ROSEA MapViz - Feature Color Property Support
+# Humanitarian MapViz - Feature Color Property Support
 
 ## Overview
 

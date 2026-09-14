@@ -159,7 +159,7 @@ jobs:
       id: prepare_asset
       run: |
         PBIVIZ_FILE=$(ls dist/*.pbiviz | head -1)
-        VERSIONED_FILE="dist/rosea-mapviz-pbi-v${{ steps.get_version.outputs.version }}.pbiviz"
+        VERSIONED_FILE="dist/humanitarian-mapviz-pbi-v${{ steps.get_version.outputs.version }}.pbiviz"
         cp "$PBIVIZ_FILE" "$VERSIONED_FILE"
         echo "filename=$(basename "$VERSIONED_FILE")" >> $GITHUB_OUTPUT
         echo "filepath=$VERSIONED_FILE" >> $GITHUB_OUTPUT
@@ -211,16 +211,16 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         tag_name: v${{ steps.get_version.outputs.semver }}
-        name: rosea-mapviz-pbi v${{ steps.get_version.outputs.version }}
+        name: humanitarian-mapviz-pbi v${{ steps.get_version.outputs.version }}
         body: |
-          🎨 **Rosea MapViz Power BI Visual Release**
+          🎨 **Humanitarian MapViz Power BI Visual Release**
 
           **Version:** ${{ steps.get_version.outputs.version }} (semantic v${{ steps.get_version.outputs.semver }})
           **Build:** ${{ github.run_number }}
           **Commit:** ${{ github.sha }}
 
           ### 📦 Package Details
-          - **Visual Name:** Rosea MapViz Power BI Visual
+          - **Visual Name:** Humanitarian MapViz Power BI Visual
           - **File:** ${{ steps.prepare_asset.outputs.filename }}
           - **Type:** Power BI Custom Visual (.pbiviz)
 

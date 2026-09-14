@@ -1,4 +1,4 @@
-// Jest setup file for Rosea MapViz Power BI Visual tests
+// Jest setup file for Humanitarian MapViz Power BI Visual tests
 import { jest, afterEach } from '@jest/globals';
 
 // Mock Power BI APIs

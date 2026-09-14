@@ -304,7 +304,7 @@ interface LegendSettings {
 ### Class Structure
 
 ```typescript
-class RoseaMapViz {
+class HumanitarianMapViz {
     // Enhanced data combination including chart totals for donut/pie charts
     private combineCircleSizeValues(circleSizeValuesObjects): number[]
     

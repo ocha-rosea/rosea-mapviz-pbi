@@ -3,7 +3,7 @@
 
 ## Overview
 
-The choropleth visualization component of the Rosea MapViz Power BI visual provides sophisticated area-based data mapping capabilities. It renders geographic boundaries (polygons) colored according to data values, with support for statistical classification, dynamic color schemes, and interactive features.
+The choropleth visualization component of the Humanitarian MapViz Power BI visual provides sophisticated area-based data mapping capabilities. It renders geographic boundaries (polygons) colored according to data values, with support for statistical classification, dynamic color schemes, and interactive features.
 
 ## Table of Contents
 
@@ -490,7 +490,7 @@ private getChoroplethOptions(): ChoroplethOptions {
 
 ### Overview
 
-The Rosea MapViz Power BI visual now includes built-in integration with the GeoBoundaries dataset hosted on our CDN at `https://cdn.jsdelivr.net/gh/ocha-rosea/geoboundaries-lite`, providing access to high-quality administrative boundary data without requiring external data preparation.
+The Humanitarian MapViz Power BI visual now includes built-in integration with the GeoBoundaries dataset hosted on our CDN at `https://cdn.jsdelivr.net/gh/ocha-rosea/geoboundaries-lite`, providing access to high-quality administrative boundary data without requiring external data preparation.
 
 ### GeoBoundaries Service Architecture
 

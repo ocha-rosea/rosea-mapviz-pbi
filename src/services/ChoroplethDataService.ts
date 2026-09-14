@@ -393,8 +393,8 @@ export class ChoroplethDataService {
                     const pluralProvided = provided === 1 ? "color" : "colors";
                     const pluralClasses = maxClasses === 1 ? "class" : "classes";
                     const message = provided > maxClasses
-                        ? `roseaMapVizWarning: Custom color ramp provides ${provided} ${pluralProvided} but ${maxClasses} ${pluralClasses} are configured. Extra colors will be ignored.`
-                        : `roseaMapVizWarning: Custom color ramp provides ${provided} ${pluralProvided} but ${maxClasses} ${pluralClasses} are configured. Missing colors will use #000000.`;
+                        ? `humanitarianMapVizWarning: Custom color ramp provides ${provided} ${pluralProvided} but ${maxClasses} ${pluralClasses} are configured. Extra colors will be ignored.`
+                        : `humanitarianMapVizWarning: Custom color ramp provides ${provided} ${pluralProvided} but ${maxClasses} ${pluralClasses} are configured. Missing colors will use #000000.`;
                     this.host.displayWarningIcon(title, message);
                 } catch {
                     // ignore host warning errors

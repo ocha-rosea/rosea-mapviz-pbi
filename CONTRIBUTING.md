@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD022 MD024 MD031 MD032 MD034 MD040 MD060 -->
-# Contributing to Rosea MapViz Power BI Visual 🤝
+# Contributing to Humanitarian MapViz Power BI Visual 🤝
 
-Thanks for your interest in Rosea MapViz! This page gives you the fastest path to contribute code, docs, or issues.
+Thanks for your interest in Humanitarian MapViz! This page gives you the fastest path to contribute code, docs, or issues.
 
 > You may use AI tools (e.g., GitHub Copilot) to assist, but you’re responsible for the quality of your changes.
 
@@ -23,7 +23,7 @@ By participating, you agree to our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ### 🐛 Reporting Bugs
 
-Check existing issues first: https://github.com/ocha-rosea/rosea-mapviz-pbi/issues
+Check existing issues first: https://github.com/ocha-rosea/humanitarian-mapviz-pbi/issues
 
 **When submitting a bug report, please include:**
 - Clear, descriptive title
@@ -58,7 +58,7 @@ Add screenshots to help explain the problem.
 
 ### 💡 Suggesting Features
 
-We love ideas! Start here: https://github.com/ocha-rosea/rosea-mapviz-pbi/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement
+We love ideas! Start here: https://github.com/ocha-rosea/humanitarian-mapviz-pbi/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement
 
 **When suggesting features:**
 - Use a clear, descriptive title
@@ -129,6 +129,8 @@ See [Development Setup](#development-setup) and [Pull Request Process](#pull-req
 - Avoid **!important** unless absolutely necessary
 
 ```less
+/* Generated from pbiviz.json `visual.name`, which stays `roseamapviz`
+   so installed visuals keep their Power BI identity across the rebrand. */
 .roseamapviz {
   &__container {
     position: relative;
@@ -231,7 +233,7 @@ We evaluate features based on:
 
 - **GitHub Discussions**: Ask questions and share ideas
 - **Issues**: Report bugs and request features
-- **Stack Overflow**: Use tag `rosea-mapviz-powerbi`
+- **Stack Overflow**: Use tag `humanitarian-mapviz-powerbi`
 - **Power BI Community**: Connect with other users
 
 ### Mentorship
@@ -522,13 +524,13 @@ For complete versioning documentation, see [`docs/versioning.md`](docs/versionin
 
 ## Questions?
 
-- **General questions**: [GitHub Discussions](https://github.com/ocha-rosea/rosea-mapviz-pbi/discussions)
-- **Bug reports**: [GitHub Issues](https://github.com/ocha-rosea/rosea-mapviz-pbi/issues)
+- **General questions**: [GitHub Discussions](https://github.com/ocha-rosea/humanitarian-mapviz-pbi/discussions)
+- **Bug reports**: [GitHub Issues](https://github.com/ocha-rosea/humanitarian-mapviz-pbi/issues)
 - **Security issues**: Email ayiembaelvis@gmail.com
 - **Direct contact**: [@ayiemba](https://github.com/ayiemba)
 
 ---
 
-**Thank you for contributing to Rosea MapViz!** 🎉
+**Thank you for contributing to Humanitarian MapViz!** 🎉
 
-Every contribution, no matter how small, helps make Rosea MapViz better for the entire Power BI community. We appreciate your time and effort in improving this project.
+Every contribution, no matter how small, helps make Humanitarian MapViz better for the entire Power BI community. We appreciate your time and effort in improving this project.

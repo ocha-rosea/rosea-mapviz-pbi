@@ -1,5 +1,5 @@
 {
-    "Visual_DisplayName": "ROSEA MapViz",
+    "Visual_DisplayName": "Humanitarian MapViz",
     "Visual_Description": "Пользовательская визуализация Power BI для гуманитарных карт с хороплетными регионами и масштабируемыми кругами",
 
     "Role_BoundaryID": "Идентификатор границы",
@@ -113,7 +113,7 @@
     "Controls_Orientation_Horizontal": "Горизонтальная",
     "Controls_Orientation_Vertical": "Вертикальная",
 
-    "Landing_Title": "ROSEA MapViz",
+    "Landing_Title": "Humanitarian MapViz",
     "Landing_Description": "Пользовательская визуализация Power BI для гуманитарных карт",
     "Landing_GettingStarted": "Начало работы",
     "Landing_ChoroplethMap": "Хороплетная карта:",

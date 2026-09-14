@@ -1,5 +1,5 @@
 {
-    "Visual_DisplayName": "ROSEA MapViz",
+    "Visual_DisplayName": "Humanitarian MapViz",
     "Visual_Description": "用于人道主义地图的自定义 Power BI 可视化，支持分级统计区域和比例圆",
 
     "Role_BoundaryID": "边界 ID",
@@ -113,7 +113,7 @@
     "Controls_Orientation_Horizontal": "水平",
     "Controls_Orientation_Vertical": "垂直",
 
-    "Landing_Title": "ROSEA MapViz",
+    "Landing_Title": "Humanitarian MapViz",
     "Landing_Description": "用于人道主义地图的自定义 Power BI 可视化",
     "Landing_GettingStarted": "入门指南",
     "Landing_ChoroplethMap": "分级统计地图：",

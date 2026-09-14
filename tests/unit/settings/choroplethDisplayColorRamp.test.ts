@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from '@jest/globals';
 // @ts-ignore internal import
-import { RoseaMapVizFormattingSettingsModel } from '../../../src/settings';
+import { HumanitarianMapVizFormattingSettingsModel } from '../../../src/settings';
 import { ClassificationMethods } from '../../../src/constants/strings';
 
 describe('choroplethClassificationSettingsGroup.applyConditionalDisplayRules (color ramp)', () => {
   let group: any;
   beforeEach(() => {
-    const model = new RoseaMapVizFormattingSettingsModel();
+    const model = new HumanitarianMapVizFormattingSettingsModel();
     group = model.ChoroplethVisualCardSettings.choroplethClassificationSettingsGroup;
   });
 

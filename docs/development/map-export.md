@@ -1,15 +1,15 @@
 # Map Export Plan
 
-This document tracks the planned export capability for Rosea MapViz. The goal is to let report users export useful map output without changing existing rendering behavior or relying on unsupported browser download behavior inside the Power BI sandbox.
+This document tracks the planned export capability for Humanitarian MapViz. The goal is to let report users export useful map output without changing existing rendering behavior or relying on unsupported browser download behavior inside the Power BI sandbox.
 
 ## Platform Notes
 
-Power BI has two different export paths that matter for Rosea MapViz:
+Power BI has two different export paths that matter for Humanitarian MapViz:
 
 - Power BI report export to PDF or PowerPoint is handled by the host. Noncertified custom visuals generally do not render in that export path; certified visuals are the supported exception.
 - Visual-initiated file download is handled by the custom visual file download API. This requires the `ExportContent` privilege in `capabilities.json`, user confirmation, and the tenant setting that allows downloads from custom visuals.
 
-The visual can call `selectionManager.showContextMenu()` to display the standard Power BI right-click context menu. However, custom commands in the report visual context menu are configured by Power BI embed/report command extensions, not by the custom visual package itself. For a packaged Rosea visual, the dependable implementation path is an in-visual export control or a host-provided command in embedded scenarios.
+The visual can call `selectionManager.showContextMenu()` to display the standard Power BI right-click context menu. However, custom commands in the report visual context menu are configured by Power BI embed/report command extensions, not by the custom visual package itself. For a packaged Humanitarian MapViz visual, the dependable implementation path is an in-visual export control or a host-provided command in embedded scenarios.
 
 ## Export Privilege
 
@@ -47,7 +47,7 @@ Implementation notes:
 
 - `ExportContent` is declared as nonessential in `capabilities.json`.
 - The visual checks `downloadService.exportStatus()` before download.
-- The visual exports `rosea-mapviz-map-state-*.json` through `exportVisualsContentExtended()`.
+- The visual exports `humanitarian-mapviz-map-state-*.json` through `exportVisualsContentExtended()`.
 - The export entry point is a compact in-visual download icon button. Publishers can hide it with the `Show Export Button` setting under Map Tools. Embedded host applications can additionally add their own context-menu command and route it to host-side behavior.
 
 The Phase 1 button is a small square download icon placed near the top-left map controls. It avoids the common top-right legend position and can be disabled by report publishers if it conflicts with a particular report layout.
@@ -57,7 +57,7 @@ Example Phase 1 output:
 ```json
 {
   "schemaVersion": "1.0",
-  "visual": "Rosea MapViz",
+  "visual": "Humanitarian MapViz",
   "exportedAt": "2026-05-06T12:34:56.000Z",
   "viewport": { "width": 800, "height": 600 },
   "map": {

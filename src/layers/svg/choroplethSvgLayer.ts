@@ -365,6 +365,18 @@ export class ChoroplethSvgLayer extends Layer {
     setSelectedIds(selectionIds: powerbi.extensibility.ISelectionId[]) {
         this.selectedIds = selectionIds;
     }
+
+    /**
+     * Removes this layer's drawing from the shared overlay.
+     *
+     * Mirrors the canvas engine, which removes its canvas element on dispose. Without
+     * this, an orchestrator that drops the layer leaves its paths on screen with
+     * nothing left to redraw or remove them.
+     */
+    dispose() {
+        try { this.svg.select(`#${DomIds.ChoroplethGroup}`).remove(); } catch { }
+        try { this.svg.select(`#${DomIds.ChoroplethHitLayer}`).remove(); } catch { }
+    }
 }
 
 // Re-export with legacy name for backward compatibility

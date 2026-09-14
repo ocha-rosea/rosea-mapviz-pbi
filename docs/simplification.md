@@ -1,6 +1,6 @@
 # Geometry Simplification
 
-This document describes how the ROSEA MapViz visual handles geometry simplification for choropleth (filled polygon) and scaled circle visualizations.
+This document describes how the Humanitarian MapViz visual handles geometry simplification for choropleth (filled polygon) and scaled circle visualizations.
 
 ## Overview
 

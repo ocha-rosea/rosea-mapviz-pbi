@@ -2,6 +2,9 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "types": ["jest", "node"],
+    // ts-jest forwards this from its own deprecated option; declaring it here is
+    // the supported home for it and keeps transpile-only behaviour.
+    "isolatedModules": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "moduleResolution": "node",

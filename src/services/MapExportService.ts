@@ -15,7 +15,7 @@ export interface MapStateExportArgs {
 
 export interface MapStateExportPayload {
     schemaVersion: "1.0";
-    visual: "Rosea MapViz";
+    visual: "Humanitarian MapViz";
     exportedAt: string;
     viewport: {
         width: number;
@@ -62,7 +62,7 @@ export class MapExportService {
 
         return {
             schemaVersion: "1.0",
-            visual: "Rosea MapViz",
+            visual: "Humanitarian MapViz",
             exportedAt: (args.exportedAt ?? new Date()).toISOString(),
             viewport: {
                 width: args.container.clientWidth,
@@ -98,6 +98,6 @@ export class MapExportService {
 
     public static createFileName(exportedAt: Date = new Date()): string {
         const timestamp = exportedAt.toISOString().replace(/[:.]/g, "-");
-        return `rosea-mapviz-map-state-${timestamp}.json`;
+        return `humanitarian-mapviz-map-state-${timestamp}.json`;
     }
 }

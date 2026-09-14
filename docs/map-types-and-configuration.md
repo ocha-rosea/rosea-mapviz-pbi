@@ -1,7 +1,7 @@
 <!-- markdownlint-disable MD032 -->
 # Map Types and Configuration Guide
 
-This is a complete user-facing guide to all Rosea MapViz configuration sections in Power BI.
+This is a complete user-facing guide to all Humanitarian MapViz configuration sections in Power BI.
 
 ## Data roles (what you bind in Visualizations pane)
 

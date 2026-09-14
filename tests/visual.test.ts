@@ -3,7 +3,7 @@
  * Focused on core functionality and Power BI integration
  */
 
-describe('Rosea MapViz Power BI Visual', () => {
+describe('Humanitarian MapViz Power BI Visual', () => {
   let mockHost: any;
   let mockElement: HTMLElement;
 

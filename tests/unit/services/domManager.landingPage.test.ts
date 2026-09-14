@@ -55,7 +55,7 @@ describe('DOMManager landing page', () => {
     it('falls back to English when no localization service is set', () => {
         const { container } = build(false);
 
-        expect(container.querySelector('h2')?.textContent).toBe('ROSEA MapViz');
+        expect(container.querySelector('h2')?.textContent).toBe('Humanitarian MapViz');
         expect(container.querySelector('.landing-hint')?.textContent)
             .toBe('Add Boundary ID and Choropleth Color fields');
     });
@@ -74,10 +74,10 @@ describe('DOMManager landing page', () => {
     it('shows only once and can be hidden again', () => {
         const { container, domManager } = build(false);
         domManager.showLandingPage();
-        expect(container.querySelectorAll('.rosea-landing-page').length).toBe(1);
+        expect(container.querySelectorAll('.humanitarian-landing-page').length).toBe(1);
 
         domManager.hideLandingPage();
-        expect(container.querySelector('.rosea-landing-page')).toBeNull();
+        expect(container.querySelector('.humanitarian-landing-page')).toBeNull();
         expect(domManager.isLandingPageShown()).toBe(false);
     });
 });

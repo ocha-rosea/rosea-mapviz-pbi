@@ -64,7 +64,7 @@ export class CircleSvgLayer extends Layer {
     this.svg.select(`#${DomIds.CirclesGroup1}`).remove();
     this.svg.select(`#${DomIds.CirclesGroup2}`).remove();
     this.svg.select(`#${DomIds.CircleLabelsGroup}`).remove();
-    this.svg.select('#circles-blur-glow-defs').remove();
+    this.svg.select(`#${DomIds.CircleEffectsDefs}`).remove();
     setSvgSize(this.svg, width, height);
 
     const d3Projection = createWebMercatorProjection(frameState, width, height);
@@ -109,7 +109,7 @@ export class CircleSvgLayer extends Layer {
 
         // Create SVG filter definitions for blur and glow effects
         if (enableBlur || enableGlow) {
-            const defs = this.svg.append('defs').attr('id', 'circles-blur-glow-defs');
+            const defs = this.svg.append('defs').attr('id', DomIds.CircleEffectsDefs);
             
             if (enableBlur) {
                 const blurFilter = defs.append('filter')
@@ -705,6 +705,26 @@ export class CircleSvgLayer extends Layer {
         this.selectedIds = selectionIds;
     }
 
+    /**
+     * Removes this layer's drawing from the shared overlay.
+     *
+     * Mirrors the canvas engine, which removes its canvas element on dispose. The
+     * hexbin group and the effects defs are included because they outlive a chart
+     * type change: nothing else in the overlay owns them.
+     */
+    dispose() {
+        [
+            DomIds.CirclesGroup1,
+            DomIds.CirclesGroup2,
+            DomIds.CircleLabelsGroup,
+            DomIds.H3HexbinsGroup,
+            DomIds.CircleEffectsDefs,
+            DomIds.CirclesHitLayer
+        ].forEach(id => {
+            try { this.svg.select(`#${id}`).remove(); } catch { }
+        });
+    }
+
     // Adaptive scaling method that matches the logic in visual.ts
     private applyAdaptiveScaling(value: number, minValue: number, maxValue: number, scaleFactor: number, circleOptions: any, allDataValues: number[]): number {
         // Handle adaptive scaling for outliers - same logic as visual.ts
@@ -773,8 +793,8 @@ export class CircleSvgLayer extends Layer {
         } = circleOptions;
 
         // Remove existing hexbin group
-        this.svg.select('#h3-hexbins-group').remove();
-        const hexbinGroup = this.svg.append('g').attr('id', 'h3-hexbins-group');
+        this.svg.select(`#${DomIds.H3HexbinsGroup}`).remove();
+        const hexbinGroup = this.svg.append('g').attr('id', DomIds.H3HexbinsGroup);
 
         // Aggregate points to H3 hexbins
         const hexbins = aggregateToH3Hexbins(

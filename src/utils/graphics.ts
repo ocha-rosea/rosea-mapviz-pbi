@@ -1,7 +1,7 @@
 import { DomIds } from "../constants/strings";
 
 // Marker used to claim the shared SVG overlay once per rendered frame.
-const OVERLAY_CLAIM_KEY = "roseaOverlayClaimedBy";
+const OVERLAY_CLAIM_KEY = "humanitarianOverlayClaimedBy";
 
 // Set SVG viewport size
 export function setSvgSize(svg: any, width: number, height: number) {

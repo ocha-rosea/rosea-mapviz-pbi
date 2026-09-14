@@ -48,7 +48,7 @@ p {
     align-items: center;
 }
 
-.rosea-map-export-button {
+.humanitarian-map-export-button {
     position: absolute;
     top: 10px;
     left: 48px;
@@ -68,28 +68,28 @@ p {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
 }
 
-.rosea-map-export-button svg {
+.humanitarian-map-export-button svg {
     width: 16px;
     height: 16px;
     fill: currentColor;
     flex: 0 0 auto;
 }
 
-.rosea-map-export-button:hover,
-.rosea-map-export-button:focus {
+.humanitarian-map-export-button:hover,
+.humanitarian-map-export-button:focus {
     background: #f3f2f1;
     outline: 1px solid #605e5c;
     outline-offset: 1px;
 }
 
-.rosea-map-export-button:disabled {
+.humanitarian-map-export-button:disabled {
     color: #a19f9d;
     cursor: default;
     opacity: 0.75;
 }
 
 /* Landing Page Styles */
-.rosea-landing-page {
+.humanitarian-landing-page {
     position: absolute;
     top: 0;
     left: 0;
@@ -220,7 +220,7 @@ p {
 
 /* Compact tiles: drop the supporting prose and keep the field chips. */
 @container (max-width: 260px) {
-    .rosea-landing-page {
+    .humanitarian-landing-page {
         --landing-base: 10px;
         --landing-gap: 6px;
 
@@ -233,7 +233,7 @@ p {
 }
 
 @container (min-width: 520px) {
-    .rosea-landing-page {
+    .humanitarian-landing-page {
         --landing-base: 14px;
         --landing-gap: 12px;
     }
@@ -241,7 +241,7 @@ p {
 
 /* Honour Windows / Power BI high contrast themes. */
 @media (forced-colors: active) {
-    .rosea-landing-page {
+    .humanitarian-landing-page {
         background: Canvas;
 
         .landing-content,

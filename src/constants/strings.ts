@@ -20,6 +20,12 @@ export const DomIds = {
     CirclesGroup2: "circles-group-2",
     ChoroplethGroup: "choropleth-group",
     CircleLabelsGroup: "circle-labels-group",
+    H3HexbinsGroup: "h3-hexbins-group",
+    CircleEffectsDefs: "circles-blur-glow-defs",
+    ChoroplethHitLayer: "choropleth-hitlayer",
+    CirclesHitLayer: "circles-hitlayer",
+    ChoroplethCanvas: "choropleth-canvas",
+    CirclesCanvas: "circles-canvas",
 } as const;
 
 export const LegendPositions = {

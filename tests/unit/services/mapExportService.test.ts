@@ -66,7 +66,7 @@ describe('MapExportService', () => {
         });
 
         expect(payload.schemaVersion).toBe('1.0');
-        expect(payload.visual).toBe('Rosea MapViz');
+        expect(payload.visual).toBe('Humanitarian MapViz');
         expect(payload.exportedAt).toBe('2026-05-06T12:34:56.000Z');
         expect(payload.viewport).toEqual({ width: 800, height: 600 });
         expect(payload.map.center).toEqual([10, 20]);
@@ -92,7 +92,7 @@ describe('MapExportService', () => {
     it('serializes payload as pretty JSON', () => {
         const content = MapExportService.serializePayload({
             schemaVersion: '1.0',
-            visual: 'Rosea MapViz',
+            visual: 'Humanitarian MapViz',
             exportedAt: '2026-05-06T12:34:56.000Z',
             viewport: { width: 1, height: 2 },
             map: { center: null, zoom: null, rotation: null, extent: null },
@@ -118,6 +118,6 @@ describe('MapExportService', () => {
 
     it('creates filesystem-safe json filenames', () => {
         const fileName = MapExportService.createFileName(new Date('2026-05-06T12:34:56.789Z'));
-        expect(fileName).toBe('rosea-mapviz-map-state-2026-05-06T12-34-56-789Z.json');
+        expect(fileName).toBe('humanitarian-mapviz-map-state-2026-05-06T12-34-56-789Z.json');
     });
 });

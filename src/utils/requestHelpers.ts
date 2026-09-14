@@ -113,7 +113,7 @@ export async function fetchWithTimeout(url: string, timeout: number, externalSig
 }
 
 // Append a stable client identifier query parameter to outbound requests (safe for CORS/simple requests)
-export function appendClientIdQuery(url: string, paramName: string = "ml_source", value: string = "rosea-mapviz-pbi"): string {
+export function appendClientIdQuery(url: string, paramName: string = "ml_source", value: string = "humanitarian-mapviz-pbi"): string {
     try {
         const u = new URL(url);
         if (!u.searchParams.has(paramName)) {

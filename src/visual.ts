@@ -41,7 +41,7 @@ import IVisualEventService = powerbi.extensibility.IVisualEventService;
 import IDownloadService = powerbi.extensibility.IDownloadService;
 import { MessageService, DOMManager, StateManager, LocalizationService, MapExportService } from "./services";
 
-import { RoseaMapVizFormattingSettingsModel } from "./settings"; import "ol/ol.css";
+import { HumanitarianMapVizFormattingSettingsModel } from "./settings"; import "ol/ol.css";
 import Map from "ol/Map";
 import { MapToolsOptions, HighContrastColors } from "./types/index";
 import type { CircleSvgLayer } from "./layers/svg/circleSvgLayer";
@@ -57,10 +57,10 @@ import { CircleOrchestrator } from "./orchestration/CircleOrchestrator";
 import { DomIds } from "./constants/strings";
 import { RoleNames } from "./constants/roles";
 
-export class RoseaMapViz implements IVisual {
+export class HumanitarianMapViz implements IVisual {
     private host: IVisualHost;
     private formattingSettingsService: FormattingSettingsService;
-    private visualFormattingSettingsModel: RoseaMapVizFormattingSettingsModel;
+    private visualFormattingSettingsModel: HumanitarianMapVizFormattingSettingsModel;
     private tooltipServiceWrapper: ITooltipServiceWrapper;
     private selectionManager: ISelectionManager;
     private downloadService: IDownloadService;
@@ -117,7 +117,7 @@ export class RoseaMapViz implements IVisual {
         
         // Initialize formatting
         this.formattingSettingsService = new FormattingSettingsService();
-        this.visualFormattingSettingsModel = new RoseaMapVizFormattingSettingsModel();
+        this.visualFormattingSettingsModel = new HumanitarianMapVizFormattingSettingsModel();
         
         // Initialize Power BI services
         this.tooltipServiceWrapper = createTooltipServiceWrapper(this.host.tooltipService);
@@ -130,7 +130,7 @@ export class RoseaMapViz implements IVisual {
         const elements = this.domManager.getElements();
         elements.exportButton.addEventListener("click", () => {
             this.exportMapState().catch(() => {
-                this.stateManager.displayWarning("Map export error", "roseaMapVizWarning: Failed to export map state.");
+                this.stateManager.displayWarning("Map export error", "humanitarianMapVizWarning: Failed to export map state.");
             });
         });
         
@@ -205,6 +205,34 @@ export class RoseaMapViz implements IVisual {
         });
     }
 
+    /**
+     * Retires one overlay layer and everything it drew.
+     *
+     * `dispose()` is what makes teardown symmetric across engines: the canvas layers
+     * remove their canvas element, the SVG layers remove their groups. The canvas ids
+     * are swept afterwards as a backstop for a layer that was replaced before it could
+     * clean up after itself.
+     */
+    private retireOverlayLayer(kind: 'choropleth' | 'circle'): void {
+        const layer = kind === 'choropleth' ? this.choroplethLayer : this.circleLayer;
+        if (layer) {
+            try { (layer as any).dispose?.(); } catch { }
+            try { this.map.removeLayer(layer as any); } catch { }
+        }
+        if (kind === 'choropleth') {
+            this.choroplethLayer = undefined;
+            this.domManager.removeSvgElements(`#${DomIds.ChoroplethGroup}`);
+            this.domManager.removeSvgElements(`#${DomIds.ChoroplethHitLayer}`);
+            this.domManager.removeCanvas(DomIds.ChoroplethCanvas);
+        } else {
+            this.circleLayer = undefined;
+            [DomIds.CirclesGroup1, DomIds.CirclesGroup2, DomIds.CircleLabelsGroup,
+             DomIds.H3HexbinsGroup, DomIds.CircleEffectsDefs, DomIds.CirclesHitLayer]
+                .forEach(id => this.domManager.removeSvgElements(`#${id}`));
+            this.domManager.removeCanvas(DomIds.CirclesCanvas);
+        }
+    }
+
     private updateOverlayVisibility(): void {
         this.domManager.updateOverlayVisibility(
             this.choroplethLayer as any,
@@ -221,13 +249,13 @@ export class RoseaMapViz implements IVisual {
     private getExportStatusWarning(status: powerbi.PrivilegeStatus): string {
         switch (status) {
             case powerbi.PrivilegeStatus.NotDeclared:
-                return "roseaMapVizWarning: Map export is not declared in visual privileges.";
+                return "humanitarianMapVizWarning: Map export is not declared in visual privileges.";
             case powerbi.PrivilegeStatus.NotSupported:
-                return "roseaMapVizWarning: Map export is not supported in this Power BI host.";
+                return "humanitarianMapVizWarning: Map export is not supported in this Power BI host.";
             case powerbi.PrivilegeStatus.DisabledByAdmin:
-                return "roseaMapVizWarning: Map export is disabled by tenant policy.";
+                return "humanitarianMapVizWarning: Map export is disabled by tenant policy.";
             default:
-                return "roseaMapVizWarning: Map export is not available.";
+                return "humanitarianMapVizWarning: Map export is not available.";
         }
     }
 
@@ -237,7 +265,7 @@ export class RoseaMapViz implements IVisual {
 
         try {
             if (!this.downloadService?.exportStatus || !this.downloadService?.exportVisualsContentExtended) {
-                this.stateManager.displayWarning("Map export unavailable", "roseaMapVizWarning: The Power BI download service is not available in this host.");
+                this.stateManager.displayWarning("Map export unavailable", "humanitarianMapVizWarning: The Power BI download service is not available in this host.");
                 return;
             }
 
@@ -264,10 +292,10 @@ export class RoseaMapViz implements IVisual {
                 MapExportService.serializePayload(payload),
                 MapExportService.createFileName(exportedAt),
                 "json",
-                "Rosea MapViz map state export"
+                "Humanitarian MapViz map state export"
             );
         } catch {
-            this.stateManager.displayWarning("Map export error", "roseaMapVizWarning: Failed to export map state.");
+            this.stateManager.displayWarning("Map export error", "humanitarianMapVizWarning: Failed to export map state.");
         } finally {
             elements.exportButton.disabled = false;
         }
@@ -327,7 +355,7 @@ export class RoseaMapViz implements IVisual {
 
             // Update formatting settings
             this.visualFormattingSettingsModel = this.formattingSettingsService
-                .populateFormattingSettingsModel(RoseaMapVizFormattingSettingsModel, options.dataViews[0]);
+                .populateFormattingSettingsModel(HumanitarianMapVizFormattingSettingsModel, options.dataViews[0]);
             this.mapToolsOptions = OptionsService.getMapToolsOptions(this.visualFormattingSettingsModel);
             this.updateExportButtonVisibility();
 
@@ -412,9 +440,11 @@ export class RoseaMapViz implements IVisual {
             basemapSettingGroups.mapBoxSettingsGroup.mapboxAccessToken.visible = !mapboxCredential;
             basemapSettingGroups.maptilerSettingsGroup.maptilerApiKey.visible = !maptilerCredential;
 
-            // Clean up previous overlay graphics (never touch base map layer stack here)
-            this.domManager.clearOverlayGroups();
-            elements.svgOverlay.style.display = 'none';
+            // Overlay graphics are intentionally NOT cleared here. Each engine's render
+            // replaces its own output, so wiping up front only matters when a render
+            // then fails to run - and it erases the SVG engines while leaving canvas
+            // bitmaps untouched, so the same failure looks fine in canvas and blank in
+            // SVG. Teardown now happens where a layer is actually retired, below.
 
             // Build option objects
             const basemapOptions = OptionsService.getBasemapOptions(this.visualFormattingSettingsModel, {
@@ -437,7 +467,7 @@ export class RoseaMapViz implements IVisual {
             try {
                 this.mapService.updateBasemap(basemapOptions);
             } catch (e) {
-                this.stateManager.displayWarning('Basemap error', 'roseaMapVizWarning: Failed to update basemap. Previous basemap retained.');
+                this.stateManager.displayWarning('Basemap error', 'humanitarianMapVizWarning: Failed to update basemap. Previous basemap retained.');
             }
 
             // Zoom control + legend styling
@@ -456,13 +486,15 @@ export class RoseaMapViz implements IVisual {
                 this.colorRampManager = new ColorRampManager(selectedColorRamp);
                 this.dataService = new ChoroplethDataService(this.colorRampManager, this.host);
             } catch (e) {
-                this.stateManager.displayWarning('Color ramp error', 'roseaMapVizWarning: Failed to initialize color ramp. Layers may not render.');
+                this.stateManager.displayWarning('Color ramp error', 'humanitarianMapVizWarning: Failed to initialize color ramp. Layers may not render.');
             }
 
             // No data -> clear overlays, show landing page, keep basemap visible
             if (!dataView || !dataView.categorical) {
                 this.choroplethOrchestrator.cancelPendingRender();
-                this.domManager.clearOverlayGroups();
+                this.retireOverlayLayer('choropleth');
+                this.retireOverlayLayer('circle');
+                this.domManager.clearSvg();
                 this.domManager.setLegendVisible(false);
                 this.domManager.showLandingPage();
                 return; // finally will fire
@@ -507,7 +539,7 @@ export class RoseaMapViz implements IVisual {
                                 this.updateOverlayVisibility();
                             })
                             .catch(() => {
-                                try { this.stateManager.displayWarning('Choropleth render error', 'roseaMapVizWarning: Failed to render choropleth layer.'); } catch {}
+                                try { this.stateManager.displayWarning('Choropleth render error', 'humanitarianMapVizWarning: Failed to render choropleth layer.'); } catch {}
                             });
                     } else {
                         // Non-promise return (defensive): assign directly
@@ -518,22 +550,11 @@ export class RoseaMapViz implements IVisual {
                         this.updateOverlayVisibility();
                     }
                 } catch (err) {
-                    this.stateManager.displayWarning('Choropleth render error', 'roseaMapVizWarning: Failed to render choropleth layer.');
+                    this.stateManager.displayWarning('Choropleth render error', 'humanitarianMapVizWarning: Failed to render choropleth layer.');
                 }
             } else {
                 this.choroplethOrchestrator.cancelPendingRender();
-                const group = this.svg.select(`#${DomIds.ChoroplethGroup}`);
-                group.selectAll('*').remove();
-                try { this.svg.select('#choropleth-hitlayer').remove(); } catch {}
-                try {
-                    const el = elements.svgContainer.querySelector('#choropleth-canvas');
-                    if (el && el.parentElement) el.parentElement.removeChild(el);
-                } catch {}
-                if (this.choroplethLayer) {
-                    try { (this.choroplethLayer as any).dispose?.(); } catch {}
-                    this.map.removeLayer(this.choroplethLayer);
-                    this.choroplethLayer = undefined;
-                }
+                this.retireOverlayLayer('choropleth');
                 this.updateOverlayVisibility();
                 this.legendService.hideLegend('choropleth');
             }
@@ -560,7 +581,7 @@ export class RoseaMapViz implements IVisual {
                                 this.updateOverlayVisibility();
                             })
                             .catch(() => {
-                                this.stateManager.displayWarning('Circle render error', 'roseaMapVizWarning: Failed to render circle layer.');
+                                this.stateManager.displayWarning('Circle render error', 'humanitarianMapVizWarning: Failed to render circle layer.');
                             });
                     } else {
                         this.circleLayer = res as any;
@@ -570,23 +591,10 @@ export class RoseaMapViz implements IVisual {
                         this.updateOverlayVisibility();
                     }
                 } catch (err) {
-                    this.stateManager.displayWarning('Circle render error', 'roseaMapVizWarning: Failed to render circle layer.');
+                    this.stateManager.displayWarning('Circle render error', 'humanitarianMapVizWarning: Failed to render circle layer.');
                 }
             } else {
-                const group1 = this.svg.select(`#${DomIds.CirclesGroup1}`);
-                const group2 = this.svg.select(`#${DomIds.CirclesGroup2}`);
-                group1.selectAll('*').remove();
-                group2.selectAll('*').remove();
-                try { this.svg.select('#circles-hitlayer').remove(); } catch {}
-                try {
-                    const el = elements.svgContainer.querySelector('#circles-canvas');
-                    if (el && el.parentElement) el.parentElement.removeChild(el);
-                } catch {}
-                if (this.circleLayer) {
-                    try { (this.circleLayer as any).dispose?.(); } catch {}
-                    this.map.removeLayer(this.circleLayer);
-                    this.circleLayer = undefined;
-                }
+                this.retireOverlayLayer('circle');
                 this.updateOverlayVisibility();
                 this.legendService.hideLegend('circle');
             }
@@ -603,7 +611,7 @@ export class RoseaMapViz implements IVisual {
             );
             this.stateManager.setPreviousLockMapExtent(this.mapToolsOptions.lockMapExtent);
         } catch (e) {
-            this.stateManager.displayWarning('Rendering error', 'roseaMapVizWarning: An unexpected error occurred while rendering. Basemap may still be visible.');
+            this.stateManager.displayWarning('Rendering error', 'humanitarianMapVizWarning: An unexpected error occurred while rendering. Basemap may still be visible.');
         } finally {
             this.events.renderingFinished(options);
         }

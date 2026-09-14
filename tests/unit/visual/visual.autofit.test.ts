@@ -2,12 +2,12 @@
 jest.mock('ol-mapbox-style', () => ({ MapboxVectorLayer: class MockMapboxVectorLayer {} }));
 
 import { describe, it, expect, jest } from '@jest/globals';
-import { RoseaMapViz } from '../../../src/visual';
+import { HumanitarianMapViz } from '../../../src/visual';
 
-describe('RoseaMapViz combined auto-fit', () => {
+describe('HumanitarianMapViz combined auto-fit', () => {
   it('fits to union extent when choropleth and circle extents are available', () => {
     const fit = jest.fn();
-    const visual = Object.create(RoseaMapViz.prototype) as any;
+    const visual = Object.create(HumanitarianMapViz.prototype) as any;
 
     visual.mapToolsOptions = {
       lockMapExtent: false,
@@ -30,7 +30,7 @@ describe('RoseaMapViz combined auto-fit', () => {
 
   it('does not fit when map extent is locked', () => {
     const fit = jest.fn();
-    const visual = Object.create(RoseaMapViz.prototype) as any;
+    const visual = Object.create(HumanitarianMapViz.prototype) as any;
 
     visual.mapToolsOptions = {
       lockMapExtent: true,

@@ -1,6 +1,6 @@
 "use strict";
 
-import { RoseaMapVizFormattingSettingsModel } from "../settings";
+import { HumanitarianMapVizFormattingSettingsModel } from "../settings";
 import { BasemapOptions, ChoroplethOptions, CircleLabelOptions, CircleOptions, MapToolsOptions } from "../types";
 
 /**
@@ -37,7 +37,7 @@ export class OptionsService {
      * @returns Typed BasemapOptions for MapService consumption
      */
     static getBasemapOptions(
-        model: RoseaMapVizFormattingSettingsModel,
+        model: HumanitarianMapVizFormattingSettingsModel,
         overrides?: Partial<Pick<BasemapOptions, "mapboxAccessToken" | "maptilerApiKey">>
     ): BasemapOptions {
         const basemapSettings = model.BasemapVisualCardSettings;
@@ -59,7 +59,7 @@ export class OptionsService {
      * @param model - The Power BI formatting settings model
      * @returns Typed MapToolsOptions for visual configuration
      */
-    static getMapToolsOptions(model: RoseaMapVizFormattingSettingsModel): MapToolsOptions {
+    static getMapToolsOptions(model: HumanitarianMapVizFormattingSettingsModel): MapToolsOptions {
         const maptoolsSettings = model.mapToolsVisualCardSettings;
         const legendContainerSettings = model.legendContainerVisualCardSettings;
         return {
@@ -92,7 +92,7 @@ export class OptionsService {
      * @param model - The Power BI formatting settings model
      * @returns Typed CircleOptions for CircleOrchestrator consumption
      */
-    static getCircleOptions(model: RoseaMapVizFormattingSettingsModel): CircleOptions {
+    static getCircleOptions(model: HumanitarianMapVizFormattingSettingsModel): CircleOptions {
         const circleSettings = model.ProportionalCirclesVisualCardSettings;
         return {
             layerControl: circleSettings.topLevelSlice.value,
@@ -156,7 +156,7 @@ export class OptionsService {
      * @param model - The Power BI formatting settings model
      * @returns Typed CircleLabelOptions for label rendering
      */
-    static getCircleLabelOptions(model: RoseaMapVizFormattingSettingsModel): CircleLabelOptions {
+    static getCircleLabelOptions(model: HumanitarianMapVizFormattingSettingsModel): CircleLabelOptions {
         const labelSettings = model.ProportionalCirclesVisualCardSettings.circleLabelSettingsGroup;
         return {
             showLabels: labelSettings.showLabels.value,
@@ -189,7 +189,7 @@ export class OptionsService {
      * @returns Typed ChoroplethOptions for ChoroplethOrchestrator consumption
      */
     static getChoroplethOptions(
-        model: RoseaMapVizFormattingSettingsModel,
+        model: HumanitarianMapVizFormattingSettingsModel,
         overrides?: { mapboxAccessToken?: string }
     ): ChoroplethOptions {
         const choroplethSettings = model.ChoroplethVisualCardSettings;

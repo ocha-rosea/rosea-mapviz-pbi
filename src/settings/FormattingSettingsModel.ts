@@ -1,5 +1,5 @@
 /**
- * ROSEA MapViz Formatting Settings Model
+ * Humanitarian MapViz Formatting Settings Model
  * 
  * Main entry point for the Power BI formatting pane settings.
  * This file consolidates all settings cards and provides the formatting model
@@ -20,7 +20,7 @@ import {
 } from "./cards";
 
 /**
- * Main formatting settings model for the ROSEA MapViz visual.
+ * Main formatting settings model for the Humanitarian MapViz visual.
  * 
  * Contains all formatting cards that appear in the Power BI formatting pane:
  * - Map Tools (render engine, zoom controls, lock extent, fit padding)
@@ -29,7 +29,7 @@ import {
  * - Scaled Circles (proportional circles display and legend)
  * - Choropleth (boundary, classification, display, legend)
  */
-export class RoseaMapVizFormattingSettingsModel extends FormattingSettingsModel {
+export class HumanitarianMapVizFormattingSettingsModel extends FormattingSettingsModel {
     // Create formatting settings model formatting cards
     BasemapVisualCardSettings = new BasemapVisualCardSettings();
     ProportionalCirclesVisualCardSettings = new ProportionalCirclesVisualCardSettings();

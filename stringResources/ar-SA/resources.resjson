@@ -1,5 +1,5 @@
 {
-    "Visual_DisplayName": "ROSEA MapViz",
+    "Visual_DisplayName": "Humanitarian MapViz",
     "Visual_Description": "مرئية Power BI مخصصة للخرائط الإنسانية مع مناطق الكوروبليث والدوائر المتدرجة",
 
     "Role_BoundaryID": "معرّف الحدود",
@@ -113,7 +113,7 @@
     "Controls_Orientation_Horizontal": "أفقي",
     "Controls_Orientation_Vertical": "عمودي",
 
-    "Landing_Title": "ROSEA MapViz",
+    "Landing_Title": "Humanitarian MapViz",
     "Landing_Description": "مرئية Power BI مخصصة للخرائط الإنسانية",
     "Landing_GettingStarted": "البدء",
     "Landing_ChoroplethMap": "خريطة الكوروبليث:",

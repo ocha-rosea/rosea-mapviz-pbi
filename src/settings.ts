@@ -49,7 +49,7 @@
 "use strict";
 
 // Re-export the main formatting settings model for backward compatibility
-export { RoseaMapVizFormattingSettingsModel } from "./settings/FormattingSettingsModel";
+export { HumanitarianMapVizFormattingSettingsModel } from "./settings/FormattingSettingsModel";
 
 // Re-export all card classes for direct access if needed
 export {

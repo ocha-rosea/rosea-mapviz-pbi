@@ -6,7 +6,7 @@
  */
 
 // Main formatting settings model
-export { RoseaMapVizFormattingSettingsModel } from "./FormattingSettingsModel";
+export { HumanitarianMapVizFormattingSettingsModel } from "./FormattingSettingsModel";
 
 // All visual cards
 export * from "./cards";

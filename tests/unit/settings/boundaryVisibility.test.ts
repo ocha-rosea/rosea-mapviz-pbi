@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach } from '@jest/globals';
 // @ts-ignore internal import (visual formatting settings model not exported publicly)
-import { RoseaMapVizFormattingSettingsModel } from '../../../src/settings';
+import { HumanitarianMapVizFormattingSettingsModel } from '../../../src/settings';
 
 function createChoroplethLocationBoundaryGroup() {
-  const model = new RoseaMapVizFormattingSettingsModel();
+  const model = new HumanitarianMapVizFormattingSettingsModel();
   return model.ChoroplethVisualCardSettings.choroplethLocationBoundarySettingsGroup;
 }
 

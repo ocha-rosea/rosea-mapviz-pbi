@@ -18,7 +18,7 @@ This backlog tracks implementation candidates from security, compliance, perform
 | SEC-003 | High | todo | Centralize outbound URL policy | Ensure all dynamic URLs pass one allowlist validator aligned with `capabilities.json`, including GeoBoundaries manifest entries and custom boundary URLs. |
 | SEC-004 | Medium | todo | Validate map service credentials consistently | Apply public-token checks for Mapbox basemaps and vector tiles, avoid logging URLs containing tokens, and document that visual settings/data roles are not secret storage. |
 | SEC-005 | Medium | todo | Review client-side cache storage | Clarify whether IndexedDB/local storage behavior is necessary in Power BI sandboxed runtime. Keep fallback behavior harmless when storage is unavailable. |
-| SEC-006 | Medium | done | Resolve runtime audit finding | Resolved by in-range dependency updates. `npm audit --omit=dev` now reports zero vulnerabilities for shipped code. Remaining advisories are dev-only (`webpack-dev-server` via `powerbi-visuals-tools`) and require a major tooling upgrade. |
+| SEC-006 | Medium | done | Resolve runtime audit finding | `npm audit --omit=dev` reports zero vulnerabilities for shipped code. `powerbi-visuals-tools` 7.2.1 cut the dev-only advisory count from 14 to 8; the remainder are transitive under `webpack-dev-server` (`sockjs`/`uuid`, `express`/`qs`, `js-yaml`), reachable only via `pbiviz start`, and cannot be resolved without an upstream tooling release. |
 
 ## Performance And Reliability
 
@@ -52,6 +52,18 @@ This backlog tracks implementation candidates from security, compliance, perform
 | TOOL-005 | Medium | todo | Investigate test open handles | Use targeted open-handle diagnostics for map/timer tests and tighten teardown. |
 | TOOL-006 | Medium | done | Import OpenLayers modules directly | Layer subclasses imported the `ol/layer.js` barrel, which pulled `Heatmap` and the whole WebGL renderer into the bundle. They now import `ol/layer/Layer.js` directly. |
 
+## Dependency Constraints
+
+Upgrades that are deliberately held back, with the reason. Re-check these when the
+upstream package publishes a release.
+
+| Package | Held at | Latest | Reason |
+| --- | --- | --- | --- |
+| `powerbi-visuals-utils-formattingutils` | 6.1.2 | 7.0.0 | v7 ships `lib/globalize/powerbiGlobalizeLocales.js` as an ES module (`export const locales`). `powerbi-visuals-webpack-plugin@5.0.3` (pulled in by `powerbi-visuals-tools@7.2.1`, latest at time of writing) runs `eval(source)` over that file in its `localizationLoader`, which fails with `SyntaxError: Unexpected token 'export'`. `pbiviz package` cannot build. Unblocks when the plugin stops using `eval`, or if the build ever ships all locales (`--all-locales`, which skips the loader but inflates the bundle). |
+| `powerbi-visuals-utils-dataviewutils` | 6.1.0 | 7.0.0 | Held with `formattingutils`, which depends on `^6.1.0`. Lift together. |
+| `typescript` | 5.9.3 | 7.x | Pinned to the version `powerbi-visuals-tools@7.2.1` builds with (`^5.9.3`). TypeScript 7 is the native-port compiler and warrants its own migration, separate from a dependency refresh. |
+| `@types/node` | 24.x | 26.x | Tracks the Node major the project targets. `powerbi-visuals-tools@7.2.1` requires Node >= 20.19; Node 24 LTS is the recommended runtime. Bump alongside the runtime, not ahead of it. |
+
 ## Current Implementation Batch
 
 This batch started with low-risk hygiene that should not alter visual rendering behavior:
@@ -60,6 +72,12 @@ This batch started with low-risk hygiene that should not alter visual rendering 
 - Done: TOOL-002 removed unused dependency entries and made `d3-geo` explicit.
 - In progress: SEC-002 keeps `ExportContent` as nonessential for Phase 1 map export; `LocalStorage` remains pending cache/debug review.
 - In progress: PERF-006 implemented Phase 1 map state JSON export; richer visual output formats remain planned.
+
+## Render Consistency Batch
+
+- Done: intermittent choropleth failures traced to request coalescing. `CacheService.getOrFetch` joined any in-flight fetch for a key, including one the joining caller had just aborted. Because `abort()` settles a microtask or two before the `pending` slot is released, a second update in the same tick inherited its own abort as a `null` result, warned "No boundary data was returned", and created no layer. Coalescing is now abort-aware and the pending slot is only released by the entry that owns it.
+- Done: overlay teardown is symmetric across render engines. `update()` no longer wipes the SVG groups up front; each engine's render replaces its own output, and retiring a layer now disposes it. SVG layers gained `dispose()` to match the canvas layers, so a retired layer removes its own drawing instead of leaving a canvas bitmap on screen (which made a failed render look successful in canvas and blank in SVG).
+- Done: every overlay element id lives in `DomIds`, and `DOMManager` clears all of them. The H3 hexbin group and the circle effects defs were previously unlisted, so they survived a chart-type change or a layer being switched off with nothing left to redraw or remove them.
 
 ## Rendering Correctness Batch (v1.0.2.0)
 

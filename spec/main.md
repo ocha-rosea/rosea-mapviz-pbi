@@ -1,4 +1,4 @@
-# Rosea MapViz Visual — Specs (Concise)
+# Humanitarian MapViz Visual — Specs (Concise)
 
 Quick, diagram-first overview. Use the quick references when building, and the full specs for details.
 
@@ -22,7 +22,7 @@ Docs
 
 ```mermaid
 graph TD
-  host["Power BI Host"] --> visual["RoseaMapViz"]
+  host["Power BI Host"] --> visual["HumanitarianMapViz"]
   visual --> mapSvc["MapService<br/>OpenLayers"]
   visual --> legends["LegendService"]
   visual --> circles["Circle Orchestrator"]

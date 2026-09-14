@@ -9,21 +9,32 @@
 
 import * as d3 from "d3";
 import { DomIds, LegendPositions } from "../constants/strings";
-import { MAPVIZ_LOGO_PATHS, MAPVIZ_LOGO_VIEWBOX, MAPVIZ_LOGO_FILL } from "../assets/roseaLogo";
+import { MAPVIZ_LOGO_PATHS, MAPVIZ_LOGO_VIEWBOX, MAPVIZ_LOGO_FILL } from "../assets/mapvizLogo";
 import type { LocalizationService } from "./LocalizationService";
 
 /**
  * Overlay groups owned by this visual. Clearing is scoped to these so unrelated
- * SVG content in the container is never removed.
+ * SVG content in the container is never removed. Every element an engine appends
+ * to the shared overlay must be listed here, or it survives teardown with no
+ * layer left to redraw or remove it.
  */
 const OVERLAY_GROUP_SELECTORS = [
     `#${DomIds.ChoroplethGroup}`,
     `#${DomIds.CirclesGroup1}`,
     `#${DomIds.CirclesGroup2}`,
     `#${DomIds.CircleLabelsGroup}`,
-    '#choropleth-hitlayer',
-    '#circles-hitlayer'
+    `#${DomIds.H3HexbinsGroup}`,
+    `#${DomIds.CircleEffectsDefs}`,
+    `#${DomIds.ChoroplethHitLayer}`,
+    `#${DomIds.CirclesHitLayer}`
 ];
+
+/**
+ * Canvas overlays owned by this visual. Canvas engines draw into a bitmap that
+ * nothing else erases, so teardown has to remove these explicitly to match what
+ * clearing the SVG groups does for the SVG engines.
+ */
+const OVERLAY_CANVAS_IDS = [DomIds.ChoroplethCanvas, DomIds.CirclesCanvas];
 
 /**
  * Configuration for creating the visual's DOM structure.
@@ -138,7 +149,7 @@ export class DOMManager {
     private createExportButton(): HTMLButtonElement {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "rosea-map-export-button";
+        button.className = "humanitarian-map-export-button";
         button.title = "Export map";
         button.setAttribute("aria-label", "Export map");
 
@@ -332,22 +343,37 @@ export class DOMManager {
     }
 
     /**
-     * Clears the visual's SVG content and hides the overlay.
+     * Removes every overlay element this visual owns, in both engines.
+     *
+     * SVG groups and canvas bitmaps have to be torn down together. Clearing only
+     * the SVG groups leaves a canvas engine showing its last frame, which reads as
+     * a working render long after the layer behind it is gone.
+     */
+    public clearOverlayGraphics(): void {
+        this.clearOverlayGroups();
+        OVERLAY_CANVAS_IDS.forEach(id => this.removeCanvas(id));
+    }
+
+    /**
+     * Clears the visual's overlay content and hides the SVG overlay.
      */
     public clearSvg(): void {
-        this.clearOverlayGroups();
+        this.clearOverlayGraphics();
         this.svgOverlay.style.display = 'none';
     }
 
     /**
-     * Removes a canvas element by ID from the SVG container.
+     * Removes a canvas overlay by id.
+     *
+     * Searches the whole root container, not just the overlay container: the
+     * choropleth canvas attaches to the OpenLayers viewport so circle layers can
+     * paint above it, while the circle canvas attaches to the overlay container.
      */
     public removeCanvas(canvasId: string): void {
         try {
-            const el = this.svgContainer.querySelector(`#${canvasId}`);
-            if (el && el.parentElement) {
-                el.parentElement.removeChild(el);
-            }
+            this.container.querySelectorAll(`#${canvasId}`).forEach(el => {
+                if (el.parentElement) el.parentElement.removeChild(el);
+            });
         } catch { }
     }
 
@@ -372,8 +398,8 @@ export class DOMManager {
      */
     public dispose(): void {
         try {
-            // Clear SVG content
-            this.clearOverlayGroups();
+            // Clear overlay content from both engines
+            this.clearOverlayGraphics();
             
             // Remove containers from DOM
             if (this.legendContainer.parentElement) {
@@ -398,14 +424,14 @@ export class DOMManager {
         const roleName = (key: string, fallback: string) => ls?.get(key) || fallback;
 
         this.landingPage = document.createElement('div');
-        this.landingPage.className = 'rosea-landing-page';
+        this.landingPage.className = 'humanitarian-landing-page';
 
         const content = document.createElement('div');
         content.className = 'landing-content';
         content.appendChild(this.createLandingIcon());
 
         const title = document.createElement('h2');
-        title.textContent = ls?.getLandingTitle() || 'ROSEA MapViz';
+        title.textContent = ls?.getLandingTitle() || 'Humanitarian MapViz';
 
         const description = document.createElement('p');
         description.className = 'landing-description';
@@ -466,7 +492,7 @@ export class DOMManager {
         const svgNS = 'http://www.w3.org/2000/svg';
         const iconSvg = document.createElementNS(svgNS, 'svg');
         iconSvg.setAttribute('viewBox', MAPVIZ_LOGO_VIEWBOX);
-        iconSvg.setAttribute('aria-label', 'ROSEA MapViz');
+        iconSvg.setAttribute('aria-label', 'Humanitarian MapViz');
         MAPVIZ_LOGO_PATHS.forEach(pathData => {
             const path = document.createElementNS(svgNS, 'path');
             path.setAttribute('fill', MAPVIZ_LOGO_FILL);

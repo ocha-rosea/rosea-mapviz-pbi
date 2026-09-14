@@ -2,6 +2,16 @@ import { VisualConfig } from "../config/VisualConfig";
 import { CacheEntry } from "../types/index";
 
 /**
+ * A fetch that is currently in flight, together with the signal its originating
+ * caller can abort. The signal is what lets a later caller decide whether the
+ * in-flight work is still worth joining.
+ */
+interface PendingFetch<T> {
+    promise?: Promise<T>;
+    signal?: AbortSignal;
+}
+
+/**
  * In-memory caching service for expensive operations like network requests.
  * Supports TTL-based expiration, LRU eviction, and request coalescing to prevent
  * duplicate concurrent fetches for the same resource.
@@ -16,7 +26,7 @@ export class CacheService {
     private cache: Map<string, CacheEntry<any>>;
     private maxEntries: number;
     private expiryMs: number; // default TTL when not specified
-    private pending: Map<string, Promise<any>>;
+    private pending: Map<string, PendingFetch<any>>;
 
     /**
      * Creates a new CacheService with configuration from VisualConfig.
@@ -38,12 +48,14 @@ export class CacheService {
      * @param options.ttlMs - Custom TTL in milliseconds (overrides default)
      * @param options.response - Response object for header inspection
      * @param options.respectCacheHeaders - Whether to honor Cache-Control headers
+     * @param options.signal - Abort signal owned by the caller. Later callers will not
+     *   join this fetch once the signal is aborted.
      * @returns The cached or freshly fetched data
      */
     public async getOrFetch<T>(
         key: string,
         fetchFn: () => Promise<T>,
-        options?: { ttlMs?: number; response?: Response | null; respectCacheHeaders?: boolean }
+        options?: { ttlMs?: number; response?: Response | null; respectCacheHeaders?: boolean; signal?: AbortSignal }
     ): Promise<T> {
         const cached = this.cache.get(key);
 
@@ -51,13 +63,21 @@ export class CacheService {
             return cached.data;
         }
 
-        // Coalesce concurrent in-flight fetches for the same key
-    const existing = this.pending.get(key) as Promise<T> | undefined;
-        if (existing) {
-            return existing;
+        // Coalesce concurrent in-flight fetches for the same key, but never join a
+        // fetch whose originating caller has already aborted it. Such a fetch is
+        // destined to fail, and its `finally` cleanup runs a microtask or two after
+        // `abort()` returns, so the slot is still occupied when the superseding
+        // caller arrives. Joining it would make the new render inherit a failure it
+        // caused itself.
+    const existing = this.pending.get(key) as PendingFetch<T> | undefined;
+        if (existing?.promise && !existing.signal?.aborted) {
+            return existing.promise;
         }
 
-        const p = (async () => {
+        const entry: PendingFetch<T> = { signal: options?.signal };
+        this.pending.set(key, entry);
+
+        entry.promise = (async () => {
             try {
                 const result = await fetchFn();
                 // Support both direct data and { data, response }
@@ -86,11 +106,14 @@ export class CacheService {
                 }
                 return data as T;
             } finally {
-                this.pending.delete(key);
+                // Only release the slot if it is still ours. A superseding caller may
+                // have replaced this entry after aborting it.
+                if (this.pending.get(key) === entry) {
+                    this.pending.delete(key);
+                }
             }
         })();
-        this.pending.set(key, p);
-        return p;
+        return entry.promise;
     }
 
     /**

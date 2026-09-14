@@ -1,11 +1,12 @@
 {
-  "preset": "ts-jest",
   "testEnvironment": "jsdom",
   "testMatch": [
     "**/tests/**/*.test.ts",
     "**/tests/**/*.integration.test.ts"
   ],
-  "setupFilesAfterEnv": ["<rootDir>/tests/setup.ts"],
+  "setupFilesAfterEnv": [
+    "<rootDir>/tests/setup.ts"
+  ],
   "collectCoverageFrom": [
     "src/**/*.ts",
     "!src/**/*.d.ts"
@@ -17,7 +18,12 @@
     "lcov"
   ],
   "transform": {
-    "^.+\\.(ts|tsx)$": "ts-jest",
+    "^.+\\.(ts|tsx)$": [
+      "ts-jest",
+      {
+        "tsconfig": "<rootDir>/tests/tsconfig.json"
+      }
+    ],
     "^.+\\.(mjs|js|cjs|jsx)$": "babel-jest"
   },
   "transformIgnorePatterns": [
@@ -25,13 +31,7 @@
   ],
   "moduleNameMapper": {
     "^@/(.*)$": "<rootDir>/src/$1",
-  "\\.(css|less|sass|scss)$": "identity-obj-proxy",
-  "^punycode$": "punycode/"
-  },
-  "globals": {
-    "ts-jest": {
-      "tsconfig": "<rootDir>/tests/tsconfig.json",
-      "isolatedModules": true
-    }
+    "\\.(css|less|sass|scss)$": "identity-obj-proxy",
+    "^punycode$": "punycode/"
   }
 }

@@ -8,7 +8,7 @@ This file is the canonical instruction reference for maintaining scope, quality,
 
 ## Quick rules
 
-- Keep the project focused on Rosea MapViz map visual capabilities.
+- Keep the project focused on Humanitarian MapViz map visual capabilities.
 - Avoid scope drift and unrelated feature additions.
 - Prefer small, validated, backward-compatible changes.
 - Update documentation for any behavior/configuration changes.
