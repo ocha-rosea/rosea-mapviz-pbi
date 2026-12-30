@@ -1,7 +1,7 @@
 <!-- markdownlint-disable-next-line MD033 -->
 # Rosea MapViz Power BI Visual <img src="assets/icon.svg" alt="Rosea MapViz Visual Icon" width="64" align="right" />
 
-[![Build and Release](https://github.com/ocha-rosea/rosea-mapviz-pbi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ocha-rosea/rosea-mapviz-pbi/actions/workflows/build.yml) [![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/ayiemba/2e6451b2d946f0f58920cc89b1b5ef8b/raw/coverage.json)](https://gist.github.com/ayiemba/2e6451b2d946f0f58920cc89b1b5ef8b)
+[![Build and Release](https://github.com/ocha-rosea/rosea-mapviz-pbi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ocha-rosea/rosea-mapviz-pbi/actions/workflows/build.yml)
 
 Rosea MapViz helps you build interactive Power BI maps using **choropleth regions**, **scaled circles**, **H3 hexbin**, and **hotspot** density layers.
 
